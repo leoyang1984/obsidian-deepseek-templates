@@ -1,0 +1,13 @@
+{
+	"nodes":[
+		{"id":"data-source","type":"text","text":"[在此输入或连接 Dataview 项目数据 / Insert Dataview summary here]","x":-620,"y":-260,"width":400,"height":400},
+		{"id":"ai-auditor","type":"text","text":"#ds/step/1\n\n### 🤖 AI 数据审计专家指令\n\n你现在是一名专业的数据审计专家。请阅读下述从 Dataview 渲染出的项目数据：\n\n---\n{{input}}\n---\n\n### 🎯 请分析并回复：\n\n1. **核心发现**：当前数据的总体趋势与异常点。\n2. **风险评估**：识别任何 Blocked 或延期的具体项。\n3. **资源配置建议**：目前的负责人负荷是否均衡？\n4. **行动项建议**：下一步最紧迫的 3 件事。\n\n请使用 Markdown 格式输出报告。","x":-80,"y":-285,"width":450,"height":450},
+		{"id":"start-node","type":"text","text":"```ds-flow\n#ds/start\n```\n✨ 点击运行审计","x":-1000,"y":-135,"width":240,"height":150},
+		{"id":"output-report","type":"text","text":"# 📊 自动审计报告\n\n[审计结果将在此处生成 / Results will appear here]","x":440,"y":-285,"width":450,"height":200}
+	],
+	"edges":[
+		{"id":"e-trigger","fromNode":"start-node","fromSide":"right","toNode":"data-source","toSide":"left"},
+		{"id":"e-input","fromNode":"data-source","fromSide":"right","toNode":"ai-auditor","toSide":"left"},
+		{"id":"e-output","fromNode":"ai-auditor","fromSide":"right","toNode":"output-report","toSide":"left","label":"Result"}
+	]
+}

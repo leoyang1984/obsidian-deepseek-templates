@@ -1,0 +1,17 @@
+{
+	"nodes":[
+		{"id":"start-node","type":"text","text":"```ds-flow\n#ds/start\n```","x":-200,"y":-400,"width":400,"height":160},
+		{"id":"input-primary","type":"text","text":"#ds/input/1\n[输入主要处理内容 / Primary content to process]","x":-500,"y":-150,"width":300,"height":150},
+		{"id":"input-secondary","type":"text","text":"#ds/input/2\n[输入辅助参数或风格指南 / Secondary context or style guide]","x":200,"y":-150,"width":300,"height":150},
+		{"id":"step-1-process","type":"text","text":"#ds/step/1\n[步骤1指令：对 {{input1}} 进行初步处理 / Step 1: Initial processing of {{input1}}]","x":-500,"y":100,"width":300,"height":200,"color":"4"},
+		{"id":"step-2-refine","type":"text","text":"#ds/step/2\n[步骤2指令：依据 {{input2}} 对 {{step1}} 的结果进行深度打磨 / Step 2: Refine {{step1}} using {{input2}}]","x":-150,"y":400,"width":400,"height":200,"color":"5"},
+		{"id":"output-node","type":"text","text":"#ds/output\n[执行流完成后，最终结果将在此处生成 / Final refined output will appear here]","x":-150,"y":700,"width":400,"height":250}
+	],
+	"edges":[
+		{"id":"edge-1","fromNode":"start-node","fromSide":"bottom","toNode":"step-1-process","toSide":"top"},
+		{"id":"edge-2","fromNode":"input-primary","fromSide":"bottom","toNode":"step-1-process","toSide":"top"},
+		{"id":"edge-3","fromNode":"step-1-process","fromSide":"bottom","toNode":"step-2-refine","toSide":"top"},
+		{"id":"edge-4","fromNode":"input-secondary","fromSide":"bottom","toNode":"step-2-refine","toSide":"top"},
+		{"id":"edge-5","fromNode":"step-2-refine","fromSide":"bottom","toNode":"output-node","toSide":"top"}
+	]
+}

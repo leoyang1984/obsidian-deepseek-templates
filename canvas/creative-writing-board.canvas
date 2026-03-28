@@ -1,0 +1,17 @@
+{
+	"nodes":[
+		{"id":"story-metadata","type":"group","x":200,"y":-540,"width":440,"height":560,"label":"核心资料 / Core Documents"},
+		{"id":"world-bg","type":"text","text":"# 🌍 背景设定 (World Building)\n在此处输入故事发生的地理、历史与环境概况。","x":-600,"y":-200,"width":300,"height":200,"color":"4"},
+		{"id":"inciting-incident","type":"text","text":"# ⚡ 突发事件 (Inciting Incident)\n描述打破现有平衡、开启故事主线的关键事件。","x":-200,"y":-200,"width":300,"height":200,"color":"1"},
+		{"id":"protagonist","type":"text","text":"# 👤 主角设定 (Protagonist)\n姓名、外貌、动机、核心缺陷。","x":-400,"y":100,"width":300,"height":180,"color":"2"},
+		{"id":"antagonist","type":"text","text":"# 🧛 反派/阻碍 (Antagonist)\n姓名、势力性质、其目的如何与主角冲突。","x":0,"y":100,"width":300,"height":160,"color":"5"},
+		{"id":"concept-outline","type":"text","text":"**故事大纲：**\n\n在此输入 300 字以内的故事梗概。","x":220,"y":-520,"width":400,"height":300},
+		{"id":"character-detail-1","type":"text","text":"# 详细档案\n\n完善角色的背景碎片与战术特点。","x":-700,"y":340,"width":400,"height":340}
+	],
+	"edges":[
+		{"id":"e-trigger","fromNode":"world-bg","fromSide":"right","toNode":"inciting-incident","toSide":"left","label":"引发"},
+		{"id":"e-investigate","fromNode":"protagonist","fromSide":"top","toNode":"inciting-incident","toSide":"bottom","label":"调查/卷入"},
+		{"id":"e-conflict","fromNode":"antagonist","fromSide":"left","toNode":"protagonist","toSide":"right","label":"阻碍/冲突"},
+		{"id":"e-detail","fromNode":"protagonist","fromSide":"bottom","toNode":"character-detail-1","toSide":"top"}
+	]
+}

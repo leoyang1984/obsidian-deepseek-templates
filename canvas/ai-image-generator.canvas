@@ -1,0 +1,15 @@
+{
+	"nodes":[
+		{"id":"intro","type":"text","text":"# 🎨 AI Image Generation Pipeline\n\nUse this canvas to generate images from text or transform existing images.","x":-200,"y":-460,"width":600,"height":200},
+		{"id":"prompt-t2i","type":"text","text":"[在此输入文生图提示词 / Enter your text prompt here for T2I]","x":-240,"y":-129,"width":250,"height":150},
+		{"id":"op-t2i","type":"text","text":"#ds/image","x":220,"y":-87,"width":260,"height":125},
+		{"id":"node-img-ref","type":"text","text":"[在此节点左边放置一个已有的图片节点 / Place an existing image node to the left]","x":-500,"y":170,"width":360,"height":150},
+		{"id":"prompt-i2i","type":"text","text":"[在此输入转换指令，例如：'将其变为油画风格' / Enter transformation instructions]","x":150,"y":130,"width":250,"height":100},
+		{"id":"op-i2i","type":"text","text":"#ds/image","x":150,"y":280,"width":250,"height":140}
+	],
+	"edges":[
+		{"id":"edge-t2i","fromNode":"prompt-t2i","fromSide":"right","toNode":"op-t2i","toSide":"left"},
+		{"id":"edge-i2i-prompt","fromNode":"prompt-i2i","fromSide":"bottom","toNode":"op-i2i","toSide":"top"},
+		{"id":"edge-i2i-img","fromNode":"node-img-ref","fromSide":"right","toNode":"op-i2i","toSide":"left"}
+	]
+}

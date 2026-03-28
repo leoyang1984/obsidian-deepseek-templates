@@ -1,0 +1,13 @@
+{
+	"nodes":[
+		{"id":"task-list","type":"text","text":"[在此输入或连接任务/课程列表数据 / Insert task list or table here]","x":-150,"y":0,"width":400,"height":400},
+		{"id":"ai-tutor","type":"text","text":"#ds/step/1\n\n# 🎓 智能导师：任务紧迫性与建议评估\n\n**以下是收集到的任务数据：**\n\n{{input}}\n\n---\n\n请作为我的私人导师，完成以下分析：\n\n1. **现状总结**：目前哪些任务进度落后？\n2. **优先级排序**：根据截止日期和重要程度，指出最紧急的 2 项。\n3. **拆解建议**：针对最难的一项，给出 3 个具体的行动子步骤。\n\n请以亲切、鼓励的语气回复。","x":360,"y":50,"width":450,"height":450},
+		{"id":"tutor-report","type":"text","text":"# 📚 学习/任务建议报告\n\n[导师建议将在此处生成 / AI Tutor's advice will appear here]","x":360,"y":560,"width":450,"height":400},
+		{"id":"start-node","type":"text","text":"```ds-flow\n#ds/start\n```\n✨ 点击运行导师分析","x":-840,"y":200,"width":240,"height":150}
+	],
+	"edges":[
+		{"id":"e-trigger","fromNode":"start-node","fromSide":"right","toNode":"task-list","toSide":"left"},
+		{"id":"e-input","fromNode":"task-list","fromSide":"right","toNode":"ai-tutor","toSide":"left"},
+		{"id":"e-output","fromNode":"ai-tutor","fromSide":"bottom","toNode":"tutor-report","toSide":"top","label":"Result"}
+	]
+}
